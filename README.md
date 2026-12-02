@@ -16,4 +16,4 @@ This repository establishes common practices across Cincy TechOps projects while
 
 ---
 
-<sub>Property of University of Cincinnati. School of Information Technology</sub>
+<sub>Property of University of Cincinnati · School of Information Technology</sub>
