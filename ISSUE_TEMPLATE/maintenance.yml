@@ -33,9 +33,9 @@ body:
       required: true
 
   - type: textarea
-    id: references
+    id: additional-ctxt
     attributes:
-      label: References
-      description: Relevant files, records, documentation, or related issues.
+      label: Additional context.
+      description: Add any other context or screenshots about the feature request here.
     validations:
       required: false
