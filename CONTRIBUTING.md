@@ -23,4 +23,4 @@ Changes should be reviewed by a project maintainer before being merged into the 
 
 ---
 
-<sub>Property of University of Cincinnati | School of Information Technology</sub>
+<sub>Property of University of Cincinnati · School of Information Technology</sub>
