@@ -1,0 +1,81 @@
+name: Feature
+description: Propose a feature or workflow change.
+title: "change(<scope>): "
+labels: ["feature"]
+type: Feature
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for intended future work. This includes enhancements and infrastructure changes.
+
+  - type: dropdown
+    id: change_kind
+    attributes:
+      label: Change kind
+      options:
+        - New capability
+        - Configuration or infrastructure change
+        - Replace or retire an existing capability
+        - Workflow improvement
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Primary area
+      options:
+        - Network / switching
+        - Routing
+        - Endpoint
+        - Raspberry Pi
+        - Lab architecture
+        - Configuration
+        - Documentation
+        - Inventory
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or objective
+      description: What outcome is needed, and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the intended implementation or configuration at an appropriate level of detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Requirements, constraints, and risks
+      description: Include compatibility or security considerations.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Related files, diagrams, issues, or documentation.
+    validations:
+      required: false
