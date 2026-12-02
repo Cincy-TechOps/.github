@@ -36,6 +36,6 @@ body:
     id: additional-ctxt
     attributes:
       label: Additional context.
-      description: Add any other context or screenshots about the feature request here.
+      description: Add any other context or screenshots about the maintenance request here.
     validations:
       required: false
