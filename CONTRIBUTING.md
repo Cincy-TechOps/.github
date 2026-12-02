@@ -10,6 +10,7 @@
 
 ## Expectations
 
+- PR Metadata title follows the format '(scope): short description`
 - Maintain clear and accurate documentation.
 - Use descriptive branch names and commit messages.
 - Keep changes focused on a defined objective.
