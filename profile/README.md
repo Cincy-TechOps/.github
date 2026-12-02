@@ -19,4 +19,4 @@ Bridge the gap between theoretical instruction and practical implementation thro
 
 ---
 
-<sub>Property of University of Cincinnati. School of Information Technology</sub>
+<sub>Property of University of Cincinnati · School of Information Technology</sub>
