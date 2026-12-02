@@ -42,8 +42,9 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem or objective
-      description: What outcome is needed, and why?
+      label: Is your feature request related to a problem ?
+      description: Give a clear and concise description of what the problem is.
+      placeholder: ex. I'm always frustrated when [...]
     validations:
       required: true
 
@@ -51,31 +52,22 @@ body:
     id: proposal
     attributes:
       label: Proposed change
-      description: Describe the intended implementation or configuration at an appropriate level of detail.
+      description: A clear and concise description of what you want to happen.
     validations:
       required: true
 
   - type: textarea
-    id: constraints
+    id: alternatives
     attributes:
-      label: Requirements, constraints, and risks
-      description: Include compatibility or security considerations.
-    validations:
-      required: false
-
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Acceptance criteria
-      value: |
-        - [ ]
+      label: Describe alternatives you've considered.
+      description: A clear and concise description of any alternative solutions or features you've considered. If nothing, please enter `NONE`
     validations:
       required: true
 
   - type: textarea
-    id: references
+    id: additional-ctxt
     attributes:
-      label: References
-      description: Related files, diagrams, issues, or documentation.
+      label: Additional context.
+      description: Add any other context or screenshots about the feature request here.
     validations:
       required: false
