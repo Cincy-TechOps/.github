@@ -1,0 +1,41 @@
+name: Maintenance / Documentation
+description: Request routine upkeep or repository housekeeping.
+title: "chore(<scope>): "
+labels: ["maintenance"]
+type: Task
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this only when the work does not intentionally change system behavior or configuration.
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Maintenance area
+      options:
+        - Documentation
+        - Inventory
+        - Repository housekeeping
+        - Dependency or tooling upkeep
+        - Configuration cleanup
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What needs to be updated, cleaned up, or recorded?
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Relevant files, records, documentation, or related issues.
+    validations:
+      required: false
