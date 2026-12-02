@@ -27,29 +27,26 @@ body:
       required: true
 
   - type: textarea
-    id: observed
+    id: what-happened
     attributes:
-      label: Observed behavior
-      description: What happened? Include relevant errors or symptoms.
+      label: What Happened?
+      description: Enter exactly what happened.
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
-      description: What should have happened instead?
+      label: What you expected to happen?
+      description: Enter what you expected to happen.
     validations:
       required: true
 
   - type: textarea
     id: reproduce
     attributes:
-      label: Steps to reproduce or verify
-      placeholder: |
-        1. ...
-        2. ...
-        3. ...
+      label: How to reproduce it?
+      description: As minimally and precisely as possible.
     validations:
       required: false
 
@@ -62,10 +59,8 @@ body:
       required: false
 
   - type: textarea
-    id: acceptance
+    id: else
     attributes:
-      label: Acceptance criteria
-      value: |
-        - [ ]
+      label: Anything else we need to know?
     validations:
-      required: true
+      required: false
