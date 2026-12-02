@@ -1,0 +1,71 @@
+name: Bug / Incident
+description: Report broken components or incorrect configurations
+title: "fix(<scope>): "
+labels: ["bug"]
+type: Bug
+
+body:
+  - type: markdown
+      attributes:
+        value: |
+          Use this only for an existing configuration that is not working as intended.
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Affected area
+      options:
+        - Network / switching
+        - Routing
+        - Endpoint
+        - Raspberry Pi
+        - Configuration
+        - Documentation
+        - Inventory
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What happened? Include relevant errors or symptoms.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce or verify
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and references
+      description: Logs, screenshots, configurations, affected files, or related issues. Remove secrets and sensitive device details.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
