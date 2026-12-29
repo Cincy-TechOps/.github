@@ -6,7 +6,7 @@ type: Bug
 
 body:
   - type: markdown
-      attributes:
+    attributes:
         value: |
           Use this only for an existing configuration that is not working as intended.
 
