@@ -1,18 +1,22 @@
 # Organization Governance
 
-Centralized organizational standards and shared resources for Cincy TechOps.
+For organizational documentation, development standards, and contributor onboarding, visit [Start Here](https://github.com/Cincy-TechOps/start-here).
 
 ## Repository Structure
 
-| Directory | Purpose |
+| Resource | Purpose |
 | --- | --- |
-| `profile/` | Organization profile and identity |
-| `.github/` | Shared issue and pull request templates |
-| `standards/` | Organization-wide technical and operational standards |
+| `profile/` | Public organization profile. |
+| `.github/ISSUE_TEMPLATE/` | Organization-wide issue templates. |
+| `workflows/` | Shared workflow definitions for repository automation. |
+| `CONTRIBUTING.md` | Organization-wide contribution guidelines. |
+| `PULL_REQUEST_TEMPLATE.md` | Default pull request template. |
 
-## Governance
+## Maintenance
 
-This repository establishes common practices across Cincy TechOps projects while allowing individual repositories to maintain project-specific requirements.
+This repository maintains shared GitHub resources to promote consistency across Cincinnati TechOps projects.
+
+Organizational standards and development practices are maintained in [Start Here](https://github.com/Cincy-TechOps/start-here). Repository-specific requirements are maintained within their respective repositories.
 
 ---
 
