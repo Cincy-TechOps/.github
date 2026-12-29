@@ -1,0 +1,126 @@
+
+name: Issue Labeler
+
+on:
+  workflow_call:
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    name: Synchronize issue labels
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Sync issue labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+
+            // current issue state
+            const { data: issue } = await github.rest.issues.get({
+              owner,
+              repo,
+              issue_number
+            });
+
+            const body = issue.body || "";
+            const fields = {};
+
+            // parse github issue form
+            for (const section of body.split(/^### /m).slice(1)) {
+              const newline = section.indexOf("\n");
+              if (newline === -1) continue;
+
+              const name = section.slice(0, newline).trim();
+              const value = section.slice(newline + 1).trim();
+
+              fields[name] = value;
+            }
+
+            // issue form selections mapped to labels
+            const areas = {
+              "network / switching": "area:switching",
+              "routing": "area:routing",
+              "endpoint": "area:endpoint",
+              "raspberry pi": "area:server",
+              "configuration": "area:configuration",
+              "configuration cleanup": "area:configuration",
+              "lab architecture": "area:lab",
+              "documentation": "documentation",
+              "inventory": "area:inventory",
+              "repository housekeeping": "area:repository",
+              "dependency or tooling upkeep": "area:tooling",
+              "other": null
+            };
+
+            // identify area field across supported issue forms
+            const areaField =
+              fields["Affected area"] ??
+              fields["Primary area"] ??
+              fields["Maintenance area"];
+
+            // ignore unsupported issues
+            if (areaField === undefined) {
+              core.info("No supported area field found. Skipping.");
+              return;
+            }
+
+            const selected = areaField.trim().toLowerCase();
+
+            if (!Object.hasOwn(areas, selected)) {
+              core.warning(`Unrecognized area: ${selected}`);
+              return;
+            }
+
+            const desired = areas[selected];
+
+            // only manage labels defined above
+            const managedLabels = [
+              ...new Set(Object.values(areas).filter(Boolean))
+            ];
+
+            const existing = issue.labels.map(
+              label => typeof label === "string"
+                ? label
+                : label.name
+            );
+
+            const add = desired && !existing.includes(desired)
+              ? [desired]
+              : [];
+
+            const remove = managedLabels.filter(
+              label => label !== desired && existing.includes(label)
+            );
+
+            for (const name of remove) {
+              try {
+                await github.rest.issues.removeLabel({
+                  owner,
+                  repo,
+                  issue_number,
+                  name
+                });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+
+            // apply selected area label
+            if (add.length > 0) {
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number,
+                labels: add
+              });
+            }
+
+            // record changes in the workflow logs
+            core.info(`Selected area: ${selected}`);
+            core.info(`Added: ${add.join(", ") || "none"}`);
+            core.info(`Removed: ${remove.join(", ") || "none"}`);
